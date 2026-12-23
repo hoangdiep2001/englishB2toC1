@@ -92,6 +92,14 @@ summary{cursor:pointer;font-weight:600}
 .empty{padding:20px;text-align:center;color:var(--muted)}
 .menu{display:none}
 
+nav a,#practice-nav a{display:flex;gap:8px;align-items:center;padding:7px 9px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:14px}
+#practice-nav a:hover{background:var(--brand-soft)}
+#practice-nav a.active{background:var(--brand-soft);font-weight:600}
+.vib{border:1px solid var(--brand);background:var(--brand-soft);color:var(--brand);cursor:pointer;font-size:11px;font-weight:700;border-radius:6px;padding:0 5px;margin-left:2px;vertical-align:middle}.vib:hover{background:var(--brand);color:#fff}
+.vitx{display:none;color:var(--muted);font-size:14.5px;font-style:italic;background:var(--brand-soft);border-radius:6px;padding:2px 8px;margin:2px 0}
+.vitx.show,.allvi .vitx{display:block}
+.vitx:empty{display:none!important}
+.vitx2{margin-top:6px;color:var(--muted);font-style:italic;font-size:14.5px;border-top:1px dashed var(--line);padding-top:6px}
 /* ---- practice views ---- */
 .hero2{background:linear-gradient(135deg,#0ca678,#3b5bdb);color:#fff;border-radius:16px;padding:24px 26px;margin-bottom:18px}
 .hero2 h2{margin:0 0 6px;font-size:26px}.hero2 p{margin:0;opacity:.95}
@@ -152,6 +160,7 @@ details.rd,main details{background:var(--card)}
 <script src="data_reading.js"></script>
 <script src="data_roleplay.js"></script>
 <script src="data_listen.js"></script>
+<script src="data_vi.js"></script>
 <script>
 (function(){
   var KEY="eng-b2c1-v1", state={done:{},task:{},quiz:{},hideVi:false};

@@ -129,11 +129,11 @@
       var n = Object.keys(st.ans).length, full = n === r.quiz.length;
       if (full) done++;
       var sents = sentences(r.text), lastP = -1, body = "";
-      sents.forEach(function (s, i) { if (s.p !== lastP) { body += (lastP >= 0 ? "</p>" : "") + "<p>"; lastP = s.p; } body += '<span class="sent" data-act="sent" data-r="' + r.id + '" data-i="' + i + '">' + esc(s.t) + "</span> "; });
+      sents.forEach(function (s, i) { if (s.p !== lastP) { body += (lastP >= 0 ? "</p>" : "") + "<p>"; lastP = s.p; } body += '<span class="sent" data-act="sent" data-r="' + r.id + '" data-i="' + i + '">' + esc(s.t) + '</span> <button class="vib" data-act="vitog" title="Xem tiếng Việt" aria-label="Xem tiếng Việt">VI</button><span class="vitx">' + esc(((window.READ_VI || {})[r.id] || [])[i] || "") + "</span> "; });
       body += "</p>";
       var wc = words(r.text).length;
       h += '<details class="rd" data-id="' + r.id + '"' + (readOpen[r.id] ? " open" : "") + '><summary>' + (ri + 1) + ". " + esc(r.title) + ' <span class="badge">' + r.level + '</span> <span class="note">' + esc(r.topic) + " · " + wc + " từ</span>" + (full ? ' <span class="ok">✓</span>' : "") + "</summary>" +
-        '<div class="toolbar2"><button class="btn" data-act="rdplay" data-r="' + r.id + '">▶ Nghe cả bài</button><button class="btn" data-act="rdstop">⏹ Dừng</button><button class="btn" data-act="rdtimer" data-r="' + r.id + '" data-wc="' + wc + '">⏱ Bắt đầu đo tốc độ đọc</button><span class="note" id="wpm-' + r.id + '">' + (st.wpm ? "Lần gần nhất: " + st.wpm + " wpm" : "Mục tiêu đọc to: 130–160 wpm") + "</span></div>" +
+        '<div class="toolbar2"><button class="btn" data-act="rdplay" data-r="' + r.id + '">▶ Nghe cả bài</button><button class="btn" data-act="rdstop">⏹ Dừng</button><button class="btn" data-act="viall" data-r="' + r.id + '">🔤 Hiện/ẩn toàn bộ bản dịch</button><button class="btn" data-act="rdtimer" data-r="' + r.id + '" data-wc="' + wc + '">⏱ Bắt đầu đo tốc độ đọc</button><span class="note" id="wpm-' + r.id + '">' + (st.wpm ? "Lần gần nhất: " + st.wpm + " wpm" : "Mục tiêu đọc to: 130–160 wpm") + "</span></div>" +
         '<div class="passage" id="pass-' + r.id + '">' + body + "</div>" +
         '<h5>Từ vựng</h5><div class="vgrid">' + r.gloss.map(function (g) { return '<div class="v"><b>' + esc(g[0]) + '</b><div class="m">' + esc(g[1]) + "</div></div>"; }).join("") + "</div>" +
         '<h5>Câu hỏi đọc hiểu</h5><div class="quiz">' + quizBlock("read:" + r.id, r.quiz, st.ans) + "</div></details>";
@@ -147,6 +147,8 @@
   QCB.read = function (key, qi, oi) { var id = key.split(":")[1]; S.read[id] = S.read[id] || { ans: {} }; S.read[id].ans[qi] = oi; save(); };
   var rdTimer = null;
   var ACT = {
+    vitog: function (el) { var t = el.nextElementSibling; if (t && t.classList.contains("vitx")) t.classList.toggle("show"); },
+    viall: function (el) { var p = $("pass-" + el.dataset.r); p.classList.toggle("allvi"); },
     sent: function (el) {
       var r = READINGS.filter(function (x) { return x.id === el.dataset.r; })[0], s = sentences(r.text)[+el.dataset.i];
       speak(s.t, { role: "X", rate: readSpeed });
@@ -203,6 +205,7 @@
     h += '<b>2. Chế độ luyện:</b><div class="rolepick">' +
       '<label class="rp"><input type="checkbox" id="oHideO"' + (cfg.hideOthers ? " checked" : "") + '> Ẩn script của người khác (luyện nghe, bấm để xem lại)</label>' +
       '<label class="rp"><input type="checkbox" id="oHideM"' + (cfg.hideMine ? " checked" : "") + '> Ẩn script của tôi (luyện phản xạ, chỉ gợi ý vài từ đầu)</label>' +
+      '<label class="rp"><input type="checkbox" id="oVi"' + (cfg.autoVi ? " checked" : "") + '> Tự hiện bản dịch tiếng Việt dưới mỗi câu</label>' +
       (hasMic() ? '<label class="rp"><input type="checkbox" id="oMic"' + (cfg.mic ? " checked" : "") + '> Dùng micro chấm độ giống script (Chrome/Edge)</label>' : '<span class="note">Trình duyệt này không hỗ trợ nhận giọng nói (dùng Chrome/Edge để chấm bằng micro).</span>') + "</div>";
     h += '<div class="rolepick"><label class="rp">Tốc độ nói của máy: <select id="oRate">' + [0.8, 0.95, 1, 1.1, 1.25, 1.4].map(function (r) { return '<option value="' + r + '"' + (Math.abs(cfg.rate - r) < 0.03 ? " selected" : "") + ">" + r + "x</option>"; }).join("") + "</select></label>";
     h += '</div><b>3. Giọng của từng vai (dễ nghe → khó nghe, giọng Anh/Úc/Ấn... khó hơn giọng Mỹ):</b><div class="rolepick">' + Object.keys(sc.roles).map(function (r) {
@@ -214,6 +217,7 @@
     main2.querySelectorAll('input[name="me"]').forEach(function (r) { r.onchange = function () { cfg.me = r.value; }; });
     $("oHideO").onchange = function (e) { cfg.hideOthers = e.target.checked; };
     $("oHideM").onchange = function (e) { cfg.hideMine = e.target.checked; };
+    $("oVi").onchange = function (e) { cfg.autoVi = e.target.checked; };
     if ($("oMic")) $("oMic").onchange = function (e) { cfg.mic = e.target.checked; };
     $("oRate").onchange = function (e) { cfg.rate = +e.target.value; };
     main2.querySelectorAll(".rvsel").forEach(function (x) { x.onchange = function () { S.set.rv = S.set.rv || {}; S.set.rv[x.dataset.r] = x.value; if (x.dataset.r === "D") S.set.dvoice = ""; save(); }; });
@@ -222,7 +226,7 @@
   ACT.rpvoicehard = function () { var sv = sortedVoices(); if (!sv.length) return; S.set.rv = S.set.rv || {}; S.set.rv.D = sv[sv.length - 1].voiceURI; S.set.dvoice = ""; save(); viewScene(rp.scene); };
   ACT.rpread = function () {
     var sc = SCENES.filter(function (s) { return s.id === rp.scene; })[0];
-    $("chat").innerHTML = '<div class="panel"><b>Script đầy đủ</b>' + sc.lines.map(function (l) { return '<div class="bub ' + l[0] + '"><span class="role ' + l[0] + '">' + l[0] + "</span> " + esc(l[1]) + ' <button class="spk" data-act="say" data-role="' + l[0] + '" data-t="' + esc(l[1]) + '">🔊</button></div>'; }).join("") + "</div>";
+    $("chat").innerHTML = '<div class="panel"><b>Script đầy đủ</b>' + sc.lines.map(function (l, k) { return '<div class="bub ' + l[0] + '"><span class="role ' + l[0] + '">' + l[0] + "</span> " + esc(l[1]) + ' <button class="spk" data-act="say" data-role="' + l[0] + '" data-t="' + esc(l[1]) + '">🔊</button><div class="note">🔤 ' + esc(((window.SCENE_VI || {})[sc.id] || [])[k] || "") + "</div></div>"; }).join("") + "</div>";
   };
   ACT.say = function (el) { speak(el.dataset.t, { role: el.dataset.role, rate: rp.cfg ? rp.cfg.rate : 1 }); };
   ACT.rpstop = function () { rp.run++; runCleanups(); };
@@ -234,7 +238,7 @@
       var hidden = mine ? cfg.hideMine : cfg.hideOthers;
       var hint = l[1].split(/\s+/).slice(0, 3).join(" ") + " …";
       d.innerHTML = '<div class="who2"><span class="role ' + l[0] + '">' + l[0] + "</span> " + esc(sc.roles[l[0]]) + (mine ? " (bạn)" : "") + '</div><div class="txt">' + (hidden ? '<span class="mask">' + (mine ? "Gợi ý: " + esc(hint) : "🔊 …đang nghe…") + "</span>" : esc(l[1])) + "</div>" +
-        '<div class="bt"></div>';
+        '<div class="bt"></div><div class="vitx2" style="display:' + (cfg.autoVi ? "block" : "none") + '">' + esc(((window.SCENE_VI || {})[sc.id] || [])[i] || "") + "</div>";
       chat.appendChild(d); d.scrollIntoView({ block: "center", behavior: "smooth" });
       return d;
     }
@@ -244,6 +248,7 @@
       if (idx >= sc.lines.length) return finish();
       var l = sc.lines[idx], i = idx, mine = l[0] === cfg.me, d = add(l, i, mine);
       var bt = d.querySelector(".bt");
+      bt.appendChild(btn("🔤 Tiếng Việt", function () { var v = d.querySelector(".vitx2"); v.style.display = v.style.display === "none" ? "block" : "none"; }));
       if (!mine) {
         var b1 = btn("🔁 Nghe lại", function () { speak(l[1], { role: l[0], rate: cfg.rate }); });
         var b2 = btn("👁 Xem script", function () { reveal(d, l); });
