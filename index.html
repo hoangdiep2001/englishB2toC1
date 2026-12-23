@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>English B2 → C1 cho Software Engineer</title>
+<meta name="claude:search" content="Bộ tài liệu học tiếng Anh giao tiếp từ B2 lên C1 cho kỹ sư phần mềm, có luyện đọc, nhập vai hội thoại 2-4 người, luyện nghe và phỏng vấn thử, sắp xếp từ dễ đến khó: standup, họp, email, QA và báo lỗi, viết tài liệu, trả lời khách hàng, demo, đàm phán, sự cố, trình bày kiến trúc. Mỗi bài có mẫu câu song ngữ Anh-Việt, hội thoại, từ vựng, lỗi thường gặp, quiz tương tác và bài tập nói. Giao diện dạng giáo trình có thanh điều hướng và theo dõi tiến độ.">
+<style>
+:root{
+  --bg:#f6f7fb;--card:#fff;--ink:#1c2333;--muted:#5d677d;--line:#e3e7ef;
+  --brand:#3b5bdb;--brand-soft:#e7ecff;--ok:#2b8a3e;--ok-soft:#e3f6e8;--bad:#c92a2a;--bad-soft:#fde8e8;--warn:#b35c00;--warn-soft:#fff3e0;
+  --code:#f1f3f9;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0f1320;--card:#181e30;--ink:#e8ebf5;--muted:#9aa4bd;--line:#2a3350;--brand:#8da2ff;--brand-soft:#232b4d;--ok:#6fdc8c;--ok-soft:#173226;--bad:#ff8787;--bad-soft:#3a1c20;--warn:#ffc078;--warn-soft:#3a2a14;--code:#1f2640}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:var(--brand)}
+.layout{display:grid;grid-template-columns:290px minmax(0,1fr);min-height:100vh}
+aside{position:sticky;top:0;height:100vh;overflow:auto;padding:20px 16px;border-right:1px solid var(--line);background:var(--card)}
+aside h1{font-size:17px;margin:0 0 4px;line-height:1.3}
+aside .sub{font-size:13px;color:var(--muted);margin-bottom:14px}
+.prog{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 4px}
+.prog i{display:block;height:100%;width:0;background:var(--brand);transition:width .3s}
+.progtxt{font-size:12px;color:var(--muted);margin-bottom:12px}
+.search{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px;margin-bottom:12px}
+.lvl{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:14px 0 4px;font-weight:700}
+nav a{display:flex;gap:8px;align-items:center;padding:7px 9px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:14px}
+nav a:hover{background:var(--brand-soft)}
+nav a.active{background:var(--brand-soft);font-weight:600}
+nav a .dot{margin-left:auto;font-size:12px;color:var(--ok)}
+.extra a{font-size:13px}
+main{padding:28px clamp(16px,4vw,48px) 80px;max-width:980px;width:100%}
+.hero{background:linear-gradient(135deg,var(--brand),#7048e8);color:#fff;border-radius:16px;padding:28px;margin-bottom:22px}
+.hero h2{margin:0 0 6px;font-size:28px;line-height:1.2}
+.hero p{margin:4px 0;opacity:.95}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}
+.btn:hover{border-color:var(--brand)}
+.btn.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.hero .btn{background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.4)}
+.hero .btn.on{background:#fff;color:var(--brand)}
+section.unit,section.sec{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px clamp(16px,3vw,28px);margin-bottom:22px;scroll-margin-top:12px}
+.uhead{display:flex;gap:14px;align-items:flex-start;margin-bottom:8px}
+.uicon{font-size:34px;line-height:1}
+.uhead h3{margin:0;font-size:22px;line-height:1.25}
+.uhead .vi{color:var(--muted);font-size:15px}
+.badge{display:inline-block;font-size:12px;padding:2px 9px;border-radius:99px;background:var(--brand-soft);color:var(--brand);font-weight:600;margin-bottom:6px}
+.goal{background:var(--brand-soft);border-radius:10px;padding:10px 14px;margin:10px 0 16px;font-size:15px}
+h4{margin:22px 0 8px;font-size:16px;display:flex;align-items:center;gap:8px}
+h5{margin:14px 0 6px;font-size:14px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.phr{display:grid;grid-template-columns:1fr;gap:6px}
+.p{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid var(--line);border-radius:10px}
+.p .en{font-weight:600}
+.p .vi{color:var(--muted);font-size:14px;margin-top:2px}
+.hidevi .vi,.hidevi .viblock{display:none}
+.spk{border:none;background:var(--brand-soft);color:var(--brand);border-radius:50%;width:28px;height:28px;flex:none;cursor:pointer;font-size:13px}
+.dlg{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.dctx{background:var(--code);padding:8px 14px;font-size:14px;color:var(--muted)}
+.line{display:flex;gap:12px;padding:10px 14px;border-top:1px solid var(--line)}
+.who{flex:none;width:70px;font-weight:700;font-size:13px;color:var(--brand);padding-top:2px}
+.say{white-space:pre-wrap;flex:1}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.tw{overflow-x:auto}
+.bad{color:var(--bad);text-decoration:line-through;text-decoration-thickness:1px}
+.good{color:var(--ok);font-weight:600}
+.note{color:var(--muted);font-size:13.5px}
+.quiz .q{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.quiz .qt{font-weight:600;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;padding:8px 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--brand)}
+.opt.right{background:var(--ok-soft);border-color:var(--ok)}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.why{display:none;margin-top:6px;font-size:14px;color:var(--muted)}
+.q.done .why{display:block}
+.score{font-size:14px;color:var(--muted);margin-top:4px}
+.task{background:var(--warn-soft);border-radius:12px;padding:14px 16px}
+.task label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-weight:600;margin-top:10px}
+.task input{margin-top:5px;width:18px;height:18px}
+.chk{margin-top:14px;display:flex;gap:10px}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.v{border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.v b{font-size:15px}
+.v .m{color:var(--muted);font-size:13.5px}
+.v .ex{font-size:13.5px;font-style:italic;margin-top:2px}
+details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:8px}
+summary{cursor:pointer;font-weight:600}
+.empty{padding:20px;text-align:center;color:var(--muted)}
+.menu{display:none}
+
+/* ---- practice views ---- */
+.hero2{background:linear-gradient(135deg,#0ca678,#3b5bdb);color:#fff;border-radius:16px;padding:24px 26px;margin-bottom:18px}
+.hero2 h2{margin:0 0 6px;font-size:26px}.hero2 p{margin:0;opacity:.95}
+.opts2,.toolbar2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+select,textarea,.dinp{font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.btn.sm{padding:3px 10px;font-size:13px}
+.grp{margin:26px 0 10px;font-size:18px}
+details.rd,main details{background:var(--card)}
+.passage{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 16px;margin:10px 0;line-height:1.85;font-size:16.5px}
+.sent{cursor:pointer;border-radius:4px;padding:1px 0}.sent:hover{background:var(--brand-soft)}.sent.hl{background:#ffe066;color:#222}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;cursor:pointer}
+.card:hover{border-color:var(--brand);transform:translateY(-1px)}
+.card .ct{font-weight:700;margin-bottom:2px}.dif{color:var(--warn);font-size:14px;margin-top:4px}
+.legend{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:14px;margin:6px 0}
+.role{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;color:#fff;font-weight:700;font-size:13px}
+.role.A{background:#3b5bdb}.role.B{background:#0ca678}.role.C{background:#e8590c}.role.D{background:#ae3ec9}.role.X{background:#868e96}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.rolepick{display:flex;flex-wrap:wrap;gap:8px 18px;margin:8px 0 14px}.rp{display:flex;gap:6px;align-items:center;font-size:14.5px;cursor:pointer}
+.chat{display:flex;flex-direction:column;gap:10px;margin:14px 0}
+.bub{background:var(--card);border:1px solid var(--line);border-left:5px solid #868e96;border-radius:10px;padding:10px 14px}
+.bub.A{border-left-color:#3b5bdb}.bub.B{border-left-color:#0ca678}.bub.C{border-left-color:#e8590c}.bub.D{border-left-color:#ae3ec9}
+.bub.mine{background:var(--brand-soft)}.bub.turn{outline:2px solid var(--brand)}
+.who2{font-size:12.5px;color:var(--muted);margin-bottom:3px;display:flex;gap:6px;align-items:center}
+.mask{color:var(--muted);font-style:italic}.bt{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+.dict,.clip{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0}
+.dh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.dinp{width:min(480px,100%)}.dres{margin-top:8px}
+.bad2{color:var(--bad);font-weight:600;text-decoration:underline}
+.timer{font:600 18px ui-monospace,monospace;margin:0 10px}
+.big{display:flex;gap:20px;align-items:center}.bigscore{font-size:54px;font-weight:800;color:var(--brand);line-height:1}.bigscore span{font-size:20px;color:var(--muted)}
+.doneP{background:var(--ok-soft);border-color:var(--ok)}.ok{color:var(--ok);font-weight:700}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr}
+  aside{position:fixed;inset:0 25% 0 0;z-index:20;transform:translateX(-105%);transition:transform .25s;box-shadow:4px 0 24px rgba(0,0,0,.25);height:100vh}
+  aside.open{transform:none}
+  .menu{display:block;position:fixed;right:14px;bottom:14px;z-index:30;border-radius:99px;padding:12px 18px;background:var(--brand);color:#fff;border:none;font:inherit;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+  .who{width:52px}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside id="side">
+  <h1>English B2 → C1<br>for Software Engineers</h1>
+  <div class="sub">12 bài · đọc · nhập vai · nghe · phỏng vấn</div>
+  <div class="prog"><i id="progbar"></i></div>
+  <div class="progtxt" id="progtxt"></div>
+  <input class="search" id="search" type="search" placeholder="Tìm cụm từ / từ vựng...">
+  <div id="practice-nav"></div>
+  <nav id="nav"></nav>
+</aside>
+<div style="min-width:0"><main id="main"></main><main id="main2" style="display:none"></main></div>
+</div>
+<button class="menu" id="menu">☰ Mục lục</button>
+
+<script src="data.js"></script>
+<script src="data_reading.js"></script>
+<script src="data_roleplay.js"></script>
+<script src="data_listen.js"></script>
+<script>
+(function(){
+  var KEY="eng-b2c1-v1", state={done:{},task:{},quiz:{},hideVi:false};
+  try{var s=JSON.parse(localStorage.getItem(KEY)||"{}");Object.assign(state,s)}catch(e){}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  var U=window.UNITS,L=window.LEVELS;
+  var main=document.getElementById("main"),nav=document.getElementById("nav");
+
+  function speak(t){
+    try{
+      speechSynthesis.cancel();
+      var u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.9;speechSynthesis.speak(u);
+    }catch(e){}
+  }
+
+  function levelName(id){return L.find(function(l){return l.id===id}).name}
+
+  function phraseHtml(p){
+    return '<div class="p"><button class="spk" data-say="'+esc(p[0])+'" title="Nghe" aria-label="Nghe">🔊</button><div><div class="en">'+esc(p[0])+'</div><div class="vi">'+esc(p[1])+'</div></div></div>';
+  }
+
+  function unitHtml(u,idx){
+    var h='<section class="unit" id="'+u.id+'" data-text="">';
+    h+='<div class="uhead"><div class="uicon">'+u.icon+'</div><div><span class="badge">Bài '+(idx+1)+' · '+esc(levelName(u.level))+'</span><h3>'+esc(u.title)+'</h3><div class="vi">'+esc(u.vi)+'</div></div></div>';
+    h+='<div class="goal"><b>🎯 Mục tiêu:</b> '+esc(u.goal)+'</div>';
+    h+='<h4>1 · Mẫu câu then chốt</h4>';
+    u.phrases.forEach(function(g){
+      h+='<h5>'+esc(g.h)+'</h5><div class="phr">'+g.items.map(phraseHtml).join("")+'</div>';
+    });
+    h+='<h4>2 · Hội thoại / văn bản mẫu</h4><div class="dlg"><div class="dctx">'+esc(u.dialogue.ctx)+'</div>';
+    u.dialogue.lines.forEach(function(l){
+      h+='<div class="line"><div class="who">'+esc(l[0])+'</div><div class="say">'+esc(l[1])+'</div><button class="spk" data-say="'+esc(l[1])+'" aria-label="Nghe">🔊</button></div>';
+    });
+    h+='</div>';
+    h+='<h4>3 · Từ vựng</h4><div class="vgrid">'+u.vocab.map(function(v){
+      return '<div class="v"><b>'+esc(v[0])+'</b> <button class="spk" style="width:22px;height:22px;font-size:11px" data-say="'+esc(v[0])+'" aria-label="Nghe">🔊</button><div class="m viblock">'+esc(v[1])+'</div><div class="ex">'+esc(v[2])+'</div></div>';
+    }).join("")+'</div>';
+    h+='<h4>4 · Lỗi thường gặp</h4><div class="tw"><table><tr><th>Sai</th><th>Đúng</th><th class="viblock">Giải thích</th></tr>'+u.mistakes.map(function(m){
+      return '<tr><td class="bad">'+esc(m[0])+'</td><td class="good">'+esc(m[1])+'</td><td class="note viblock">'+esc(m[2])+'</td></tr>';
+    }).join("")+'</table></div>';
+    h+='<h4>5 · Quiz nhanh</h4><div class="quiz" data-u="'+u.id+'">'+u.quiz.map(function(q,qi){
+      return '<div class="q" data-qi="'+qi+'"><div class="qt">'+(qi+1)+'. '+esc(q.q)+'</div>'+q.opts.map(function(o,oi){
+        return '<button class="opt" data-oi="'+oi+'">'+esc(o)+'</button>';
+      }).join("")+'<div class="why">💡 '+esc(q.why)+'</div></div>';
+    }).join("")+'<div class="score" id="score-'+u.id+'"></div></div>';
+    h+='<h4>6 · Bài tập nói / viết</h4><div class="task">'+esc(u.task)+'<label><input type="checkbox" class="taskchk" data-u="'+u.id+'"> Tôi đã làm bài tập này</label></div>';
+    h+='<div class="chk"><button class="btn donebtn" data-u="'+u.id+'"></button></div>';
+    h+='</section>';
+    return h;
+  }
+
+  function extraHtml(){
+    var h='<section class="sec" id="upgrade"><h3>⬆️ Bảng nâng cấp B2 → C1</h3><p class="note">Thay các câu “an toàn” bằng cách nói tự nhiên, chính xác và tinh tế hơn.</p><div class="tw"><table><tr><th>B2 (ổn)</th><th>C1 (tốt hơn)</th><th></th></tr>';
+    window.UPGRADES.forEach(function(r){
+      h+='<tr><td>'+esc(r[0])+'</td><td class="good">'+esc(r[1])+'</td><td><button class="spk" data-say="'+esc(r[1])+'" aria-label="Nghe">🔊</button></td></tr>';
+    });
+    h+='</table></div></section>';
+    h+='<section class="sec" id="pron"><h3>🗣️ Phát âm: lỗi người Việt hay gặp</h3><div class="tw"><table><tr><th>Chủ đề</th><th>Ví dụ</th><th>Mẹo</th></tr>';
+    window.PRON.forEach(function(r){h+='<tr><td><b>'+esc(r[0])+'</b></td><td>'+esc(r[1])+'</td><td class="note">'+esc(r[2])+'</td></tr>'});
+    h+='</table></div></section>';
+    h+='<section class="sec" id="plan"><h3>📅 Lộ trình 6 tuần gợi ý</h3><div class="tw"><table><tr><th>Tuần</th><th>Cấp</th><th>Việc cần làm</th></tr>';
+    window.PLAN.forEach(function(r){h+='<tr><td><b>'+esc(r[0])+'</b></td><td>'+esc(r[1])+'</td><td>'+esc(r[2])+'</td></tr>'});
+    h+='</table></div><details style="margin-top:14px"><summary>Cách học hiệu quả mỗi bài (30–45 phút)</summary><ol><li>Đọc mục tiêu và nghe 🔊 từng mẫu câu, đọc theo (shadowing).</li><li>Đọc hội thoại hai lần: lần 1 hiểu ý, lần 2 đóng vai.</li><li>Làm quiz, sau đó xem lại các lỗi thường gặp.</li><li>Làm bài tập nói/viết, ghi âm lại và so sánh.</li><li>Dùng ít nhất 3 cụm mới trong công việc thật trong 48 giờ.</li></ol></details></section>';
+    return h;
+  }
+
+  function render(){
+    var h='<div class="hero"><h2>English B2 → C1 cho Software Engineer</h2><p>12 bài giao tiếp thực chiến, sắp xếp từ dễ đến khó: họp, demo, QA, tài liệu, trả lời khách hàng, đàm phán và xử lý sự cố.</p><p style="font-size:14px">Mỗi bài gồm: mẫu câu song ngữ 🔊, hội thoại, từ vựng, lỗi thường gặp, quiz và bài tập nói/viết.</p><div class="toolbar"><button class="btn" id="tvi">Ẩn bản dịch tiếng Việt</button><button class="btn" id="treset">Đặt lại tiến độ</button></div></div>';
+    var cur="";
+    U.forEach(function(u,i){
+      if(u.level!==cur){cur=u.level;var lv=L.find(function(l){return l.id===cur});h+='<h2 style="margin:28px 0 12px;font-size:20px">'+esc(lv.name)+' <span class="note" style="font-weight:400">— '+esc(lv.desc)+'</span></h2>'}
+      h+=unitHtml(u,i);
+    });
+    h+=extraHtml();
+    main.innerHTML=h;
+    // nav
+    var n="",c2="";
+    U.forEach(function(u,i){
+      if(u.level!==c2){c2=u.level;n+='<div class="lvl">'+esc(levelName(u.level))+'</div>'}
+      n+='<a href="#'+u.id+'" data-id="'+u.id+'"><span>'+u.icon+'</span><span>'+(i+1)+'. '+esc(u.title)+'</span><span class="dot" id="dot-'+u.id+'"></span></a>';
+    });
+    n+='<div class="lvl">Bổ sung</div><div class="extra"><a href="#upgrade">⬆️ Nâng cấp B2→C1</a><a href="#pron">🗣️ Phát âm</a><a href="#plan">📅 Lộ trình</a></div>';
+    nav.innerHTML=n;
+    applyState();
+  }
+
+  function applyState(){
+    document.body.classList.toggle("hidevi",!!state.hideVi);
+    var tv=document.getElementById("tvi");if(tv)tv.textContent=state.hideVi?"Hiện bản dịch tiếng Việt":"Ẩn bản dịch tiếng Việt";
+    var d=0;
+    U.forEach(function(u){
+      var done=!!state.done[u.id];if(done)d++;
+      var dot=document.getElementById("dot-"+u.id);if(dot)dot.textContent=done?"✓":"";
+      var b=document.querySelector('.donebtn[data-u="'+u.id+'"]');
+      if(b){b.textContent=done?"✓ Đã hoàn thành (bấm để bỏ)":"Đánh dấu hoàn thành bài này";b.classList.toggle("on",done)}
+      var tc=document.querySelector('.taskchk[data-u="'+u.id+'"]');if(tc)tc.checked=!!state.task[u.id];
+      var qs=state.quiz[u.id]||{};
+      var qc=document.querySelector('.quiz[data-u="'+u.id+'"]');
+      if(qc){
+        var right=0,ans=0;
+        u.quiz.forEach(function(q,qi){
+          var qe=qc.querySelector('.q[data-qi="'+qi+'"]');
+          var a=qs[qi];
+          if(a!==undefined){
+            ans++;if(a===q.a)right++;
+            qe.classList.add("done");
+            qe.querySelectorAll(".opt").forEach(function(o,oi){
+              o.disabled=true;
+              o.classList.toggle("right",oi===q.a);
+              o.classList.toggle("wrong",oi===a&&a!==q.a);
+            });
+          }
+        });
+        document.getElementById("score-"+u.id).textContent=ans?("Điểm: "+right+"/"+u.quiz.length+(ans<u.quiz.length?" (còn "+(u.quiz.length-ans)+" câu)":"")):"";
+      }
+    });
+    var pct=Math.round(d/U.length*100);
+    document.getElementById("progbar").style.width=pct+"%";
+    document.getElementById("progtxt").textContent="Đã hoàn thành "+d+"/"+U.length+" bài ("+pct+"%)";
+  }
+
+  document.addEventListener("click",function(e){
+    var t=e.target;
+    var sp=t.closest(".spk");if(sp){speak(sp.getAttribute("data-say"));return}
+    var opt=t.closest(".opt");
+    if(opt){
+      var qe=opt.closest(".q"),qc=opt.closest(".quiz"),u=qc.getAttribute("data-u");
+      state.quiz[u]=state.quiz[u]||{};state.quiz[u][qe.getAttribute("data-qi")]=+opt.getAttribute("data-oi");save();applyState();return;
+    }
+    var db=t.closest(".donebtn");
+    if(db){var id=db.getAttribute("data-u");state.done[id]=!state.done[id];save();applyState();return}
+    if(t.id==="tvi"){state.hideVi=!state.hideVi;save();applyState();return}
+    if(t.id==="treset"){
+      if(t.getAttribute("data-sure")){state={done:{},task:{},quiz:{},hideVi:state.hideVi};save();render();return}
+      t.setAttribute("data-sure","1");t.textContent="Bấm lần nữa để xác nhận";setTimeout(function(){t.removeAttribute("data-sure");t.textContent="Đặt lại tiến độ"},3000);return;
+    }
+    var a=t.closest("nav a");if(a)document.getElementById("side").classList.remove("open");
+  });
+  document.addEventListener("change",function(e){
+    if(e.target.classList.contains("taskchk")){state.task[e.target.getAttribute("data-u")]=e.target.checked;save()}
+  });
+  document.getElementById("menu").addEventListener("click",function(){document.getElementById("side").classList.toggle("open")});
+
+  // search
+  document.getElementById("search").addEventListener("input",function(e){
+    var q=e.target.value.trim().toLowerCase();
+    document.querySelectorAll(".p").forEach(function(p){p.style.display=(!q||p.textContent.toLowerCase().indexOf(q)>-1)?"":"none"});
+    document.querySelectorAll(".v").forEach(function(p){p.style.display=(!q||p.textContent.toLowerCase().indexOf(q)>-1)?"":"none"});
+    document.querySelectorAll("section.unit").forEach(function(s){
+      if(!q){s.style.display="";return}
+      var has=Array.prototype.some.call(s.querySelectorAll(".p,.v"),function(p){return p.style.display!=="none"});
+      s.style.display=has?"":"none";
+    });
+  });
+
+  // active nav on scroll
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(en){
+      if(en.isIntersecting){
+        document.querySelectorAll("nav a").forEach(function(a){a.classList.toggle("active",a.getAttribute("href")==="#"+en.target.id)});
+      }
+    });
+  },{rootMargin:"-20% 0px -70% 0px"});
+
+  render();
+  document.querySelectorAll("section").forEach(function(s){io.observe(s)});
+})();
+</script>
+<script src="app2.js"></script>
+</body>
+</html>
